@@ -4,6 +4,16 @@
 
 **Goal:** a clean place to work on the ticket, without touching other work in progress.
 
+## Resume check
+
+Run this when a run log exists, also with `--from`. Check the run log header fields:
+
+- **Worktree:** the path exists and `git worktree list` shows it.
+- **Branch:** it exists, locally or on the remote, and the worktree has it checked out.
+- **PR:** `gh pr view <PR> --json state,isDraft,headRefName`. It is open, and its head is the branch.
+
+If a check fails, tell the human what changed (for example: the PR is merged or closed, the worktree was removed). Ask whether to recreate what is missing, start again, or stop. Do not continue on stale state. If all checks pass, skip "Decide where to work" and go to "Assignee".
+
 ## Decide where to work
 
 Check the current worktree with `git rev-parse --show-toplevel`, `git branch --show-current` and `git status --porcelain`.

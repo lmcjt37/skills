@@ -46,7 +46,7 @@ Same screens, states, platforms, variants and framing as "before". Look at each 
 ### 6. Commit and open the PR
 
 - Use the bundled `pull-request-conventions` skill for the commit message, PR title and body. In another repo, follow its own conventions and PR template first.
-- Push, then open the PR with `gh pr create`. Attach evidence with `--attach`, one flag for each file, and reference each local path in the body as Markdown.
+- Push, then open the PR as a draft with `gh pr create --draft`. The Engineering Manager marks it ready at Finish. Attach evidence with `--attach`, one flag for each file, and reference each local path in the body as Markdown.
 - PR body: short, sharp bullets. No long paragraphs.
 - **Comparative images:** a side-by-side table, one row for each state:
 
@@ -66,9 +66,10 @@ Same screens, states, platforms, variants and framing as "before". Look at each 
 
 Input: the list of issues from Verification or Review.
 
-- Fix each issue in the code. If you disagree with an issue, do not change the code. Write the reason, and give it to the human at the gate.
+- Fix each issue in the code. If you disagree with an issue, do not change the code. Write the reason, and give it to the human at the gate. If the human agrees, reply to the thread with the reason and resolve it.
 - Run the checks again until all pass. Commit and push.
-- Reply to each PR thread that a fix closes, with the commit. Do not resolve threads that a human opened.
+- Reply to each PR thread that a fix closes, with the commit.
+- Resolve a thread only if its first comment starts with 🏭. The factory wrote those. Never resolve any other thread: a person wrote it, even when it shows your account.
 - If the fix changes what the PR description or the evidence shows, update the description and capture the affected evidence again, with the same framing.
 
 ## Output to the gate
@@ -77,4 +78,4 @@ Input: the list of issues from Verification or Review.
 - Check results.
 - Evidence captured, or why there is none.
 - PR URL.
-- Outward actions of Verification: ticket status Testing, PR replies, commits and pushes for test fixes, PR description edits.
+- Outward actions of Verification: ticket status Testing, PR replies, commits and pushes for test fixes, PR description edits, and a branch update if the branch is behind the base (a merge, or a rebase with a force push).

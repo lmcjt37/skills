@@ -10,8 +10,9 @@ Start a new subagent with the Agent tool for each Review, never a continued one.
 - The ticket key, link and acceptance criteria.
 - The PR URL, the worktree path and the base branch.
 - The paths of the repo's review docs and rules, from the agent guide (`AGENTS.md`, `CLAUDE.md`).
+- The dismissed findings from the run log, one line each (`file:line — finding`). Give no reasons.
 
-Do not give it Build's plan or reasoning, earlier Review findings, or your own view of the code. A reviewer that gets the author's conclusions tends to confirm them.
+Do not give it Build's plan or reasoning, other earlier Review findings, or your own view of the code. A reviewer that gets the author's conclusions tends to confirm them.
 
 ## Tasks
 
@@ -24,20 +25,37 @@ Do not give it Build's plan or reasoning, earlier Review findings, or your own v
    - Security: secrets, personal data in logs, unsafe input.
    - Scope: changes the ticket does not ask for.
 3. Check each finding before you report it. Read the code path that triggers it and give a concrete failure scenario. Drop a finding that you cannot support.
-4. Severity: `blocker` (wrong behaviour or a rule break), `should fix` (a real risk) or `nit`. Report nits, but they do not fail the Review.
+4. Drop a finding that is on the dismissed list, unless the code at that place changed after the dismissal.
+5. Severity: `blocker` (wrong behaviour or a rule break), `should fix` (a real risk) or `nit`. Report nits, but they do not fail the Review.
 
 ## Comments
 
-For each `blocker` and `should fix` finding, add an inline comment on the line in the PR:
+Post all `blocker` and `should fix` findings as one PR review with `event=COMMENT`. One review sends one notification and gives no formal verdict.
 
 ```bash
-gh api repos/<owner>/<repo>/pulls/<PR>/comments \
-  -f commit_id="$(gh pr view <PR> --json headRefOid -q .headRefOid)" \
-  -f path=<file> -F line=<line> -f side=RIGHT \
-  -f body="<severity>: <what is wrong>. <failure scenario>. <suggested fix>."
+gh api repos/<owner>/<repo>/pulls/<PR>/reviews --input <scratch>/review.json
 ```
 
-One comment for each finding. Use short, sharp text.
+```json
+{
+  "commit_id": "<gh pr view <PR> --json headRefOid -q .headRefOid>",
+  "event": "COMMENT",
+  "body": "🏭 Factory review: <n> findings.\n\n<findings that are not on a diff line>",
+  "comments": [
+    {
+      "path": "<file>",
+      "line": <line>,
+      "side": "RIGHT",
+      "body": "🏭 <severity>: <what is wrong>. <failure scenario>. <suggested fix>."
+    }
+  ]
+}
+```
+
+- Start every comment body with 🏭. Build resolves only threads that start with 🏭.
+- One comment for each finding. Use short, sharp text.
+- `line` must be a line in the diff. Put a finding on any other line in the review body, with `file:line`.
+- If GitHub rejects the review (HTTP 422) because of a line, move that finding to the body and send again.
 
 ## Do not
 
