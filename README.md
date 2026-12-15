@@ -72,6 +72,18 @@ npx skills@latest add lmcjt37/skills/cosmograph
 *Slash commands*
 - `/cosmograph`
 
+## Factory 🏭
+
+Runs one ticket through a software factory: Intake, Refinement, Build, Verification and Review. Each station has its own persona, and the human approves each move to the next station.
+
+```
+npx skills@latest add lmcjt37/skills/factory
+```
+
+*Slash commands*
+- `/factory <ticket key or link>`
+- `/factory <ticket key or link> --from <station>`
+
 ---
 
 ## References

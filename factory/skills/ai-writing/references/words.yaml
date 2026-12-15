@@ -1,0 +1,270 @@
+# This list holds repository entries only. The STE dictionary stays out of
+# this file, because its licence does not allow a copy.
+#
+# Fields:
+#   word:    the base form, in lower case
+#   forms:   every other form to match, in lower case (optional)
+#   status:  not-approved
+#   use:     the replacements, best first
+#   example: a sentence that uses a replacement (optional)
+#
+# To add an entry, open a PR. The code owners review it.
+
+words:
+  - word: additionally
+    status: not-approved
+    use: [also]
+  - word: crucial
+    status: not-approved
+    use: [necessary, important]
+  - word: delve
+    forms: [delves, delved, delving]
+    status: not-approved
+    use: [examine, look at]
+  - word: enduring
+    status: not-approved
+    use: [permanent, long-term]
+  - word: enhance
+    forms: [enhances, enhanced, enhancing, enhancement, enhancements]
+    status: not-approved
+    use: [improve, add]
+  - word: foster
+    forms: [fosters, fostered, fostering]
+    status: not-approved
+    use: [help, support]
+  - word: garner
+    forms: [garners, garnered, garnering]
+    status: not-approved
+    use: [get, collect]
+  - word: interplay
+    status: not-approved
+    use: [relation, effect]
+  - word: intricate
+    status: not-approved
+    use: [complex, detailed]
+  - word: landscape
+    status: not-approved
+    use: [area, set of tools]
+    example: The team compared 3 linters.
+  - word: pivotal
+    status: not-approved
+    use: [important, necessary]
+  - word: showcase
+    forms: [showcases, showcased, showcasing]
+    status: not-approved
+    use: [show]
+  - word: tapestry
+    status: not-approved
+    use: [mix, set]
+  - word: testament
+    status: not-approved
+    use: [proof, result]
+  - word: underscore
+    forms: [underscores, underscored, underscoring]
+    status: not-approved
+    use: [show, make clear]
+  - word: vibrant
+    status: not-approved
+    use: [bright, active]
+
+  - word: serves as
+    forms: [serve as, served as, serving as]
+    status: not-approved
+    use: [is]
+  - word: stands as
+    forms: [stand as, stood as]
+    status: not-approved
+    use: [is]
+  - word: boasts
+    forms: [boast, boasted, boasting]
+    status: not-approved
+    use: [has]
+
+  - word: in order to
+    status: not-approved
+    use: [to]
+  - word: due to the fact that
+    status: not-approved
+    use: [because]
+  - word: it is important to note that
+    status: not-approved
+    use: ["(delete the phrase)"]
+
+  - word: substrate
+    status: not-approved
+    use: [base]
+  - word: wedge
+    forms: [wedges, wedged, wedging]
+    status: not-approved
+    use: [add]
+  - word: vector
+    status: not-approved
+    use: [way, method]
+    example: The test runner is one way to find the bug.
+  - word: locus
+    status: not-approved
+    use: [place, centre]
+  - word: vantage
+    status: not-approved
+    use: [view, position]
+  - word: nexus
+    status: not-approved
+    use: [link, centre]
+  - word: harness
+    forms: [harnesses, harnessed, harnessing]
+    status: not-approved
+    use: [use, the real name of the tool]
+  - word: surface
+    forms: [surfaces, surfaced, surfacing]
+    status: not-approved
+    use: [interface, show, the exported functions]
+  - word: bedrock
+    status: not-approved
+    use: [base]
+  - word: scaffolding
+    status: not-approved
+    use: [structure, start code]
+  - word: modality
+    forms: [modalities]
+    status: not-approved
+    use: [mode, type]
+  - word: paradigm
+    forms: [paradigms]
+    status: not-approved
+    use: [model, method]
+  - word: gold-plating
+    status: not-approved
+    use: [more than the job needs]
+  - word: ratchet
+    forms: [ratchets, ratcheted, ratcheting]
+    status: not-approved
+    use: [the real name of the mechanism, a limit that only tightens]
+  - word: evacuate
+    forms: [evacuates, evacuated, evacuating]
+    status: not-approved
+    use: [move out]
+  - word: endgame
+    status: not-approved
+    use: [the last phase]
+  - word: north star
+    status: not-approved
+    use: [goal]
+  - word: flywheel
+    status: not-approved
+    use: [cycle, the real name of the process]
+
+  - word: utilise
+    forms:
+      [
+        utilises,
+        utilised,
+        utilising,
+        utilize,
+        utilizes,
+        utilized,
+        utilizing,
+        utilisation,
+        utilization,
+      ]
+    status: not-approved
+    use: [use]
+  - word: leverage
+    forms: [leverages, leveraged, leveraging]
+    status: not-approved
+    use: [use]
+  - word: facilitate
+    forms: [facilitates, facilitated, facilitating]
+    status: not-approved
+    use: [help, let]
+  - word: numerous
+    status: not-approved
+    use: [many]
+  - word: in the event that
+    status: not-approved
+    use: [if]
+  - word: color
+    forms: [colors, colored, coloring]
+    status: not-approved
+    use: [colour]
+  - word: behavior
+    forms: [behaviors, behavioral]
+    status: not-approved
+    use: [behaviour]
+  - word: organize
+    forms: [organizes, organized, organizing]
+    status: not-approved
+    use: [organise]
+  - word: organization
+    forms: [organizations, organizational]
+    status: not-approved
+    use: [organisation]
+  - word: center
+    forms: [centers, centered, centering]
+    status: not-approved
+    use: [centre]
+  - word: analyze
+    forms: [analyzes, analyzed, analyzing]
+    status: not-approved
+    use: [analyse]
+  - word: optimize
+    forms: [optimizes, optimized, optimizing, optimization]
+    status: not-approved
+    use: [optimise]
+  - word: customize
+    forms: [customizes, customized, customizing, customization]
+    status: not-approved
+    use: [customise]
+  - word: prioritize
+    forms: [prioritizes, prioritized, prioritizing]
+    status: not-approved
+    use: [prioritise]
+  - word: recognize
+    forms: [recognizes, recognized, recognizing]
+    status: not-approved
+    use: [recognise]
+  - word: initialize
+    forms: [initializes, initialized, initializing, initialization]
+    status: not-approved
+    use: [initialise]
+  - word: normalize
+    forms: [normalizes, normalized, normalizing]
+    status: not-approved
+    use: [normalise]
+  - word: finalize
+    forms: [finalizes, finalized, finalizing]
+    status: not-approved
+    use: [finalise]
+  - word: favor
+    forms: [favors, favored, favorite, favorites]
+    status: not-approved
+    use: [favour, favourite]
+  - word: labeled
+    forms: [labeling]
+    status: not-approved
+    use: [labelled, labelling]
+  - word: canceled
+    forms: [canceling]
+    status: not-approved
+    use: [cancelled, cancelling]
+  - word: modeling
+    forms: [modeled]
+    status: not-approved
+    use: [modelling, modelled]
+  - word: catalog
+    forms: [catalogs]
+    status: not-approved
+    use: [catalogue]
+  - word: gray
+    status: not-approved
+    use: [grey]
+  - word: defense
+    status: not-approved
+    use: [defence]
+  - word: fulfill
+    forms: [fulfills, fulfillment]
+    status: not-approved
+    use: [fulfil, fulfilment]
+  - word: enroll
+    forms: [enrolls, enrollment]
+    status: not-approved
+    use: [enrol, enrolment]
