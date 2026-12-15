@@ -97,11 +97,12 @@ When a station stops (no context, blocked, loop guard, or the human says stop):
 
 ## Finish
 
-After a clean Review:
+After a clean Review (no `blocker` or `should fix`):
 
-- Confirm that CI passes, there are no unresolved PR threads, and the branch is up to date with the base branch.
-- Mark the draft PR as ready for review (`gh pr ready <PR>`). List this at the gate.
-- Move the ticket to the Finish status in `references/ticket-status.md`. Add the Finish comment.
+1. Check that CI passes, there are no unresolved PR threads, and the branch is up to date with the base branch.
+   - If a check fails (for example CI failed or the base branch moved during Review), send the work back to Verification. This is not a cycle.
+2. Apply the gate. The outward actions are: mark the draft PR as ready for review (`gh pr ready <PR>`), move the ticket to the Finish status in `references/ticket-status.md`, and add the Finish comment.
+3. On yes, do those actions.
 - Give the human the PR URL, the ticket status and the cycle count.
 - **Never merge the PR, approve it or enable auto-merge.** The human decides the outcome.
 

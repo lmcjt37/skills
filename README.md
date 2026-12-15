@@ -134,7 +134,10 @@ flowchart TD
 
     Review --> ROK{"Clean review?"}
     ROK -- "no: findings" --> Loop
-    ROK -- yes --> Finish
+    ROK -- yes --> FOK{"CI passes, threads resolved,<br/>branch up to date?"}
+    FOK -- "no: back to Verification" --> CI
+    FOK -- yes --> G4{"Gate: approve?"}
+    G4 -- yes --> Finish
 
     Loop{"Loop guard:<br/>fewer than 3 returns to Build?"}
     Loop -- yes --> Build
@@ -142,7 +145,7 @@ flowchart TD
     Ask -- "yes: 3 more cycles" --> Build
     Ask -- no --> Stop
 
-    G0 & G1 & G2 & G3 -- no --> Stop
+    G0 & G1 & G2 & G3 & G4 -- no --> Stop
     Stop(["Handover<br/>run log + resume command"])
     Finish(["Finish<br/>PR marked ready, ticket in Review<br/>human merges"])
 
