@@ -1,0 +1,46 @@
+# Run log
+
+One file for each ticket: `~/.factory/<KEY>.md`. The Engineering Manager writes it at every gate. It is the source of truth for resuming. Keep it short.
+
+## Format
+
+```markdown
+# <KEY>: <ticket summary>
+
+- Ticket: <link>
+- Repo: <repo root>
+- Worktree: <path>
+- Branch: <branch>
+- PR: <url or none>
+- Cycle: <n> of 3 (resets after the human allows more)
+- Current station: <station>
+- Last completed station: <station>
+- Status: running | waiting for approval | stopped | finished
+
+## Decisions
+
+- <date> <station>: <decision> — <why>
+
+## Evidence
+
+- Before: <paths, platforms, variants>
+- After: <paths, platforms, variants>
+
+## Station log
+
+### <date> <station> (cycle <n>)
+
+- Did: ...
+- Result: pass | back to Build | stopped
+- Open: ...
+
+## Handover
+
+<only when stopped>
+```
+
+## Rules
+
+- Append to the station log. Do not rewrite old entries.
+- Update the header fields at every gate.
+- Keep evidence files in `~/.factory/<KEY>/evidence/`, not in the repo.

@@ -13,6 +13,7 @@ npx skills@latest add lmcjt37/skills/journal
 ```
 
 *Slash commands*
+
 - `/journal`
 - `/observation <comment>`
 
@@ -25,6 +26,7 @@ npx skills@latest add lmcjt37/skills/dev-plan
 ```
 
 *Slash commands*
+
 - `/dev-plan <task reference>`
 - `/dev-plan`
 
@@ -37,6 +39,7 @@ npx skills@latest add lmcjt37/skills/summarise
 ```
 
 *Slash commands*
+
 - `/summarise`
 
 ## Revert 🔄
@@ -48,6 +51,7 @@ npx skills@latest add lmcjt37/skills/revert
 ```
 
 *Slash commands*
+
 - `/revert <pull request link>`
 
 ## Map Architecture 🗺️
@@ -59,6 +63,7 @@ npx skills@latest add lmcjt37/skills/map-architecture
 ```
 
 *Slash commands*
+
 - `/map-architecture <domain>`
 
 ## Cosmograph 🪐
@@ -70,7 +75,78 @@ npx skills@latest add lmcjt37/skills/cosmograph
 ```
 
 *Slash commands*
+
 - `/cosmograph`
+
+## Factory 🏭
+
+Runs one ticket through a software factory: Intake, Refinement, Build, Verification and Review. Each station has its own persona, and the human approves each move to the next station.
+
+```
+npx skills@latest add lmcjt37/skills/factory
+```
+
+*Slash commands*
+
+- `/factory <ticket key or link>`
+- `/factory <ticket key or link> --from <station>`
+
+*Flow*
+
+Solid boxes run in the main thread. Dashed boxes are subagents. Ticket statuses are in brackets.
+
+```mermaid
+flowchart TD
+    Start(["/factory #lt;ticket#gt; [--from station]"]) --> EM
+
+    subgraph Main["Main thread"]
+        EM["Engineering Manager<br/>owns gates, routing, ticket status,<br/>loop guard and run log"]
+        Intake["Station 0: Intake<br/>Engineering Manager<br/>worktree and branch"]
+        Refine["Station 1: Refinement<br/>Technical Product Manager<br/>uses triage skill<br/>[Selected for Refinement → Ready For Development]"]
+        Build["Station 2: Build<br/>Principal Engineer<br/>before evidence → code → checks →<br/>after evidence → PR<br/>[In progress]"]
+    end
+
+    subgraph Subs["Subagents"]
+        Verify["Station 3: Verification<br/>Staff QA Engineer<br/>tests, CI, PR threads, sync evidence<br/>[Testing]"]
+        Review["Station 4: Review<br/>Code Reviewer, fresh context<br/>diff only, inline PR comments<br/>[Review]"]
+    end
+
+    EM --> Busy{"Current worktree busy?"}
+    Busy -- yes --> Intake
+    Busy -- no --> Refine
+    Intake --> G0{"Gate: approve?"}
+    G0 -- yes --> Refine
+
+    Refine --> Ctx{"Enough context?"}
+    Ctx -- "no, after questions" --> Stop
+    Ctx -- yes --> G1{"Gate: approve?"}
+    G1 -- yes --> Build
+
+    Build --> G2{"Gate: approve?"}
+    G2 -- yes --> Verify
+
+    Verify --> VOK{"CI passes, threads resolved,<br/>branch up to date?"}
+    VOK -- "no: code issues" --> Loop
+    VOK -- yes --> G3{"Gate: approve?"}
+    G3 -- yes --> Review
+
+    Review --> ROK{"Clean review?"}
+    ROK -- "no: findings" --> Loop
+    ROK -- yes --> Finish
+
+    Loop{"Loop guard:<br/>fewer than 3 cycles?"}
+    Loop -- yes --> Build
+    Loop -- no --> Ask{"Human: continue?"}
+    Ask -- "yes: 3 more cycles" --> Build
+    Ask -- no --> Stop
+
+    G0 & G1 & G2 & G3 -- no --> Stop
+    Stop(["Handover<br/>run log + resume command"])
+    Finish(["Finish<br/>PR ready, ticket in Review<br/>human merges"])
+
+    classDef sub stroke-dasharray: 5 5
+    class Verify,Review sub
+```
 
 ---
 
