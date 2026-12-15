@@ -4,9 +4,10 @@
 
 ## How the Engineering Manager starts this station
 
-Start a subagent with the Agent tool. Give it this file, the ticket key and link, the acceptance criteria, the worktree path, the branch, the PR URL, and the issues that Build says it fixed (rework only). Do not give it Build's reasoning.
+1. Wait for the PR checks to end, in the main thread, in the background (for example `gh pr checks <PR> --watch`).
+2. Start a subagent with the Agent tool. Give it this file, the ticket key and link, the acceptance criteria, the worktree path, the branch, the PR URL, the final CI results, and the issues that Build says it fixed (rework only). Do not give it Build's reasoning.
 
-Waiting on CI can take a long time. Tell the subagent to use `gh pr checks <PR> --watch` in the background, and to report when the checks end.
+The subagent does not wait on CI. If it pushes or reruns jobs, it returns `waiting on CI`. Then wait again and start a new Verification subagent with the new results.
 
 ## Tasks
 
@@ -23,12 +24,12 @@ Waiting on CI can take a long time. Tell the subagent to use `gh pr checks <PR> 
 
 ### 2. Pipeline
 
-- Wait for CI. For each failure, read the logs.
+- Use the CI results that the Engineering Manager gives you. For each failure, read the logs.
   - **Test failure caused by the change:** fix the test, or send it to Build if the code is wrong.
   - **Flaky or unrelated failure:** say so, with the evidence (fails on the base branch too, or passes on a rerun). Rerun only the failed jobs.
   - **Any other failure** (typecheck, lint, build, security): send to Build.
 - Read all PR review comments and threads. Send each comment about the code to Build. Answer comments about tests yourself.
-- Check that the branch is up to date with the base branch. If not, rebase or merge as the repo prefers, then run the checks again.
+- Check that the branch is up to date with the base branch. If not, merge the base branch, unless the repo requires a rebase. A rebase needs a force push (`--force-with-lease`): do it only if the gate listed it. Run the checks again.
 
 ### 3. Sync
 
@@ -37,11 +38,12 @@ If a test change or a fix changes what the PR description or the evidence says, 
 ## Do not
 
 - Change production code. Send it to Build.
-- Merge, approve or resolve a human's thread.
+- Merge or approve.
+- Resolve a thread whose first comment does not start with 🏭. A person wrote it.
 
 ## Return to the Engineering Manager
 
-- **Verdict:** pass, or back to Build.
+- **Verdict:** pass, back to Build, or waiting on CI (you pushed or reran jobs).
 - Acceptance criteria to tests map, with gaps.
 - Tests added or changed.
 - CI state for each check.

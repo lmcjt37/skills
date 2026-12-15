@@ -12,7 +12,7 @@ One file for each ticket: `~/.factory/<KEY>.md`. The Engineering Manager writes 
 - Worktree: <path>
 - Branch: <branch>
 - PR: <url or none>
-- Cycle: <n> of 3 (resets after the human allows more)
+- Cycle: <n> of 3 (one cycle is one return to Build; resets after the human allows more)
 - Current station: <station>
 - Last completed station: <station>
 - Status: running | waiting for approval | stopped | finished
@@ -20,6 +20,10 @@ One file for each ticket: `~/.factory/<KEY>.md`. The Engineering Manager writes 
 ## Decisions
 
 - <date> <station>: <decision> — <why>
+
+## Dismissed findings
+
+- <file:line> — <finding> — <date>
 
 ## Evidence
 

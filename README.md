@@ -100,18 +100,18 @@ flowchart TD
     Start(["/factory #lt;ticket#gt; [--from station]"]) --> EM
 
     subgraph Main["Main thread"]
-        EM["Engineering Manager<br/>owns gates, routing, ticket status,<br/>loop guard and run log"]
-        Intake["Station 0: Intake<br/>Engineering Manager<br/>worktree and branch"]
+        EM["Engineering Manager<br/>owns gates, routing, ticket status,<br/>CI wait, loop guard and run log"]
+        Intake["Station 0: Intake<br/>Engineering Manager<br/>resume check, worktree and branch"]
         Refine["Station 1: Refinement<br/>Technical Product Manager<br/>uses triage skill<br/>[Selected for Refinement → Ready For Development]"]
-        Build["Station 2: Build<br/>Principal Engineer<br/>before evidence → code → checks →<br/>after evidence → PR<br/>[In progress]"]
+        Build["Station 2: Build<br/>Principal Engineer<br/>before evidence → code → checks →<br/>after evidence → draft PR<br/>[In progress]"]
     end
 
     subgraph Subs["Subagents"]
         Verify["Station 3: Verification<br/>Staff QA Engineer<br/>tests, CI, PR threads, sync evidence<br/>[Testing]"]
-        Review["Station 4: Review<br/>Code Reviewer, fresh context<br/>diff only, inline PR comments<br/>[Review]"]
+        Review["Station 4: Review<br/>Code Reviewer, fresh context<br/>diff only, one PR review of 🏭 comments<br/>[Review]"]
     end
 
-    EM --> Busy{"Current worktree busy?"}
+    EM --> Busy{"Run log exists, or<br/>current worktree busy?"}
     Busy -- yes --> Intake
     Busy -- no --> Refine
     Intake --> G0{"Gate: approve?"}
@@ -123,26 +123,31 @@ flowchart TD
     G1 -- yes --> Build
 
     Build --> G2{"Gate: approve?"}
-    G2 -- yes --> Verify
+    G2 -- yes --> CI["Engineering Manager<br/>waits for CI"]
+    CI --> Verify
 
     Verify --> VOK{"CI passes, threads resolved,<br/>branch up to date?"}
     VOK -- "no: code issues" --> Loop
+    VOK -- "waiting on CI" --> CI
     VOK -- yes --> G3{"Gate: approve?"}
     G3 -- yes --> Review
 
     Review --> ROK{"Clean review?"}
     ROK -- "no: findings" --> Loop
-    ROK -- yes --> Finish
+    ROK -- yes --> FOK{"CI passes, threads resolved,<br/>branch up to date?"}
+    FOK -- "no: back to Verification" --> CI
+    FOK -- yes --> G4{"Gate: approve?"}
+    G4 -- yes --> Finish
 
-    Loop{"Loop guard:<br/>fewer than 3 cycles?"}
+    Loop{"Loop guard:<br/>fewer than 3 returns to Build?"}
     Loop -- yes --> Build
     Loop -- no --> Ask{"Human: continue?"}
     Ask -- "yes: 3 more cycles" --> Build
     Ask -- no --> Stop
 
-    G0 & G1 & G2 & G3 -- no --> Stop
+    G0 & G1 & G2 & G3 & G4 -- no --> Stop
     Stop(["Handover<br/>run log + resume command"])
-    Finish(["Finish<br/>PR ready, ticket in Review<br/>human merges"])
+    Finish(["Finish<br/>PR marked ready, ticket in Review<br/>human merges"])
 
     classDef sub stroke-dasharray: 5 5
     class Verify,Review sub

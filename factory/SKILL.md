@@ -35,10 +35,12 @@ Refinement and Build run in the main thread because they must ask the human ques
 2. **Dispatch:** read each station file and run it in the main thread (with its persona), or start its subagent with the brief that the station file gives.
 3. **Ticket status:** move the ticket at each event in `references/ticket-status.md`. You own every status change. Stations do not move the ticket.
 4. **Gates:** apply the gate below between every two stations.
-5. **Routing:** read each station's verdict. Send the issues back to Build, or move the work forward.
-6. **Loop guard:** count the cycles and stop at the limit.
-7. **Run log:** keep `~/.factory/<KEY>.md` current, so a new session can resume.
-8. **Handover and finish:** stop cleanly, or hand a ready PR to the human.
+5. **CI wait:** before you start Verification, wait for the PR checks to end, in the background (for example `gh pr checks <PR> --watch`). Give the results to Verification. Subagents can end before a background wait does, so never give them the wait.
+6. **Routing:** read each station's verdict. Send the issues back to Build, or move the work forward.
+7. **Loop guard:** count the cycles and stop at the limit.
+8. **Dismissed findings:** when the human agrees with Build that a finding is wrong, add it to the run log. Give that list to every later Review.
+9. **Run log:** keep `~/.factory/<KEY>.md` current, so a new session can resume.
+10. **Handover and finish:** stop cleanly, or hand a ready PR to the human.
 
 ## Skills
 
@@ -60,6 +62,7 @@ Intake ─► Refinement ─► Build ─► Verification ─► Review ─► F
 
 1. Resolve the key. Fetch the ticket from the issue tracker, with its MCP server or CLI.
 2. Read `~/.factory/<KEY>.md` if it exists (format: `references/run-log.md`).
+   - Run the resume check in `stations/0-intake.md` first, also with `--from`.
    - With `--from`, start at that station.
    - Without `--from`, if a run log exists, tell the human the last completed station and ask whether to resume from the next one or start again.
 3. Create or update the run log. Then start Intake.
@@ -73,14 +76,14 @@ Before the work moves to the next station:
    - What the station did.
    - What it decided, and why, in one line each.
    - Open risks or questions.
-3. List the outward actions of the next station: ticket status changes from `references/ticket-status.md`, other ticket edits, `git push`, PR create or edit, PR comments. One approval covers that list. A new outward action that is not on the list needs a new approval.
+3. List the outward actions of the next station: ticket status changes from `references/ticket-status.md`, other ticket edits, `git push`, force pushes (name them), PR create or edit, PR comments. One approval covers that list. A new outward action that is not on the list needs a new approval.
 4. Ask for approval to go to the named next station. Put the question in its own paragraph. Continue only on an explicit yes.
 
 If the human says no, ask what to change. Then run the same station again, or stop and hand over.
 
 ## Loop guard
 
-- One **cycle** is Build → Verification → Review. Count the cycles in the run log.
+- One **cycle** is one return to Build, from Verification or from Review. Count the cycles in the run log.
 - After 3 cycles without a clean Review, stop. Hand over: give the open issues, what each cycle changed, and why it did not converge. Then ask whether to continue.
 - On yes, reset the count to 0 and allow 3 more cycles. Then ask again.
 
@@ -94,10 +97,12 @@ When a station stops (no context, blocked, loop guard, or the human says stop):
 
 ## Finish
 
-After a clean Review:
+After a clean Review (no `blocker` or `should fix`):
 
-- Confirm that CI passes, there are no unresolved PR threads, and the branch is up to date with the base branch.
-- Move the ticket to the Finish status in `references/ticket-status.md`. Add the Finish comment.
+1. Check that CI passes, there are no unresolved PR threads, and the branch is up to date with the base branch.
+   - If a check fails (for example CI failed or the base branch moved during Review), send the work back to Verification. This is not a cycle.
+2. Apply the gate. The outward actions are: mark the draft PR as ready for review (`gh pr ready <PR>`), move the ticket to the Finish status in `references/ticket-status.md`, and add the Finish comment.
+3. On yes, do those actions.
 - Give the human the PR URL, the ticket status and the cycle count.
 - **Never merge the PR, approve it or enable auto-merge.** The human decides the outcome.
 
