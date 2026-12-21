@@ -38,8 +38,7 @@ Check the current worktree with `git rev-parse --show-toplevel`, `git branch --s
 
 - Assign the ticket to the human if it has no assignee. Ask first if someone else is assigned.
 
-## Output to the gate
+## Output
 
 - Worktree path and branch.
 - Ticket summary in one line, and its status.
-- Outward actions of Refinement: ticket status changes (Selected for Refinement, then Ready For Development or a stop status), and a possible description edit and comment.

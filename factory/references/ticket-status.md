@@ -1,6 +1,6 @@
 # Ticket status
 
-The Engineering Manager moves the ticket in the issue tracker at each event below. Workflows differ between trackers and teams, so each event has a list of status names to try. A status change is an outward action: list it at the gate before the station that makes it.
+The Engineering Manager moves the ticket in the issue tracker at each event below. Workflows differ between trackers and teams, so each event has a list of status names to try. Running `/factory` approves these moves.
 
 ## Map
 
@@ -13,8 +13,8 @@ The Engineering Manager moves the ticket in the issue tracker at each event belo
 | Build starts, or the work comes back to Build            | In progress, Doing, Started                                       |
 | Build waits on an engineering answer from another person | Need Engineering Input, Waiting, Blocked                          |
 | Verification starts                                      | Testing, QA, In QA, In Testing                                    |
-| Review starts                                            | Review, In Review, Code Review                                    |
-| Finish (the PR is ready for the human)                   | Review, In Review, Code Review                                    |
+| Review starts | Keep the current status |
+| Finish (the PR is ready for the human) | In Review, Review, Code Review |
 | Loop guard or another stop, after Build started          | Keep the current status                                           |
 
 - **Done** is never set by the factory. The human sets it after the merge or the release.

@@ -1,6 +1,6 @@
 # Run log
 
-One file for each ticket: `~/.factory/<KEY>.md`. The Engineering Manager writes it at every gate. It is the source of truth for resuming. Keep it short.
+One file for each ticket: `~/.factory/<KEY>.md`. The Engineering Manager writes it at every handoff. It is the source of truth for resuming. Keep it short.
 
 ## Format
 
@@ -15,7 +15,7 @@ One file for each ticket: `~/.factory/<KEY>.md`. The Engineering Manager writes 
 - Cycle: <n> of 3 (one cycle is one return to Build; resets after the human allows more)
 - Current station: <station>
 - Last completed station: <station>
-- Status: running | waiting for approval | stopped | finished
+- Status: running | waiting for the human | stopped | finished
 
 ## Decisions
 
@@ -46,5 +46,5 @@ One file for each ticket: `~/.factory/<KEY>.md`. The Engineering Manager writes 
 ## Rules
 
 - Append to the station log. Do not rewrite old entries.
-- Update the header fields at every gate.
+- Update the header fields at every handoff.
 - Keep evidence files in `~/.factory/<KEY>/evidence/`, not in the repo.
