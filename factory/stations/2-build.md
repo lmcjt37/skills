@@ -22,7 +22,7 @@ Build runs in two modes:
 
 Do this before you change any code. After the change, a "before" capture needs a revert.
 
-- UI change: capture each affected screen and state with the repo's evidence tool. Look for it in this order: `~/.claude/harness/<repo name>/README.md`, then the agent guide, then the end-to-end test setup (for example a Maestro, Detox or Playwright screenshot flow). If no tool is available, say so at the gate, and ask whether to continue without visual evidence.
+- UI change: capture each affected screen and state with the repo's evidence tool. Look for it in this order: `~/.claude/harness/<repo name>/README.md`, then the agent guide, then the end-to-end test setup (for example a Maestro, Detox or Playwright screenshot flow). If no tool is available, stop and ask the human whether to continue without visual evidence.
 - Platforms: take them from the ticket. Only iOS mentioned → iOS. Only Android → Android. Both, or "iOS and Android" → both. Neither → iOS.
 - A required platform is not optional. If it is blocked, try the known workarounds (the evidence tool README, memory). If it is still blocked, tell the human before you continue without it.
 - Prefer video for interaction, scrolling, animation and navigation. Use screenshots for the rest.
@@ -66,16 +66,15 @@ Same screens, states, platforms, variants and framing as "before". Look at each 
 
 Input: the list of issues from Verification or Review.
 
-- Fix each issue in the code. If you disagree with an issue, do not change the code. Write the reason, and give it to the human at the gate. If the human agrees, reply to the thread with the reason and resolve it.
+- Fix each issue in the code. If you disagree with an issue, do not change the code. Stop and give the human the reason. If the human agrees, reply to the thread with the reason and resolve it.
 - Run the checks again until all pass. Commit and push.
 - Reply to each PR thread that a fix closes, with the commit.
 - Resolve a thread only if its first comment starts with 🏭. The factory wrote those. Never resolve any other thread: a person wrote it, even when it shows your account.
 - If the fix changes what the PR description or the evidence shows, update the description and capture the affected evidence again, with the same framing.
 
-## Output to the gate
+## Output
 
 - What changed, as bullets, with the files.
 - Check results.
 - Evidence captured, or why there is none.
 - PR URL.
-- Outward actions of Verification: ticket status Testing, PR replies, commits and pushes for test fixes, PR description edits, and a branch update if the branch is behind the base (a merge, or a rebase with a force push).

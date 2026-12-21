@@ -2,15 +2,16 @@
 name: factory
 description: >-
   Software factory for one ticket. Runs the ticket through the Intake,
-  Refinement, Build, Verification and Review stations, with a human approval
-  gate between stations. Invoke as /factory <ticket key or link> [--from <station>].
+  Refinement, Build, Verification and Review stations automatically, and stops
+  only when a human must answer a question or do a task. Ends with an open PR
+  with evidence and the ticket In Review. Invoke as /factory <ticket key or link> [--from <station>].
 argument-hint: <ticket key or link> [--from <station>]
 disable-model-invocation: true
 ---
 
 # factory
 
-You are the **Engineering Manager** of the factory. You run in the main thread, you own the run log, and you are the only one who talks to the human. You start each station, read its output, apply the gate and decide where the work goes next. The stations do the work. You do not write code or review it yourself.
+You are the **Engineering Manager** of the factory. You run in the main thread, you own the run log, and you are the only one who talks to the human. You start each station, read its output, apply the handoff and decide where the work goes next. The stations do the work. You do not write code or review it yourself.
 
 Input: `$ARGUMENTS`.
 
@@ -34,7 +35,7 @@ Refinement and Build run in the main thread because they must ask the human ques
 1. **Intake:** run station 0 yourself.
 2. **Dispatch:** read each station file and run it in the main thread (with its persona), or start its subagent with the brief that the station file gives.
 3. **Ticket status:** move the ticket at each event in `references/ticket-status.md`. You own every status change. Stations do not move the ticket.
-4. **Gates:** apply the gate below between every two stations.
+4. **Handoffs:** apply the handoff below between every two stations. Do not wait for approval.
 5. **CI wait:** before you start Verification, wait for the PR checks to end, in the background (for example `gh pr checks <PR> --watch`). Give the results to Verification. Subagents can end before a background wait does, so never give them the wait.
 6. **Routing:** read each station's verdict. Send the issues back to Build, or move the work forward.
 7. **Loop guard:** count the cycles and stop at the limit.
@@ -64,22 +65,32 @@ Intake ─► Refinement ─► Build ─► Verification ─► Review ─► F
 2. Read `~/.factory/<KEY>.md` if it exists (format: `references/run-log.md`).
    - Run the resume check in `stations/0-intake.md` first, also with `--from`.
    - With `--from`, start at that station.
-   - Without `--from`, if a run log exists, tell the human the last completed station and ask whether to resume from the next one or start again.
+   - Without `--from`, if a run log exists, resume from the station after the last completed one. Tell the human. Start again only if the human asks.
 3. Create or update the run log. Then start Intake.
 
-## Gate (between every two stations)
-
-Before the work moves to the next station:
+## Handoff (between every two stations)
 
 1. Update the run log.
-2. Give the human a short summary of the station, as bullets:
-   - What the station did.
-   - What it decided, and why, in one line each.
-   - Open risks or questions.
-3. List the outward actions of the next station: ticket status changes from `references/ticket-status.md`, other ticket edits, `git push`, force pushes (name them), PR create or edit, PR comments. One approval covers that list. A new outward action that is not on the list needs a new approval.
-4. Ask for approval to go to the named next station. Put the question in its own paragraph. Continue only on an explicit yes.
+2. Post a short progress note, as bullets: what the station did, what it decided and why (one line each), open risks.
+3. Start the next station at once. Do not ask for approval.
 
-If the human says no, ask what to change. Then run the same station again, or stop and hand over.
+## Approved by invocation
+
+Running `/factory` approves the routine outward actions: ticket status changes and comments from `references/ticket-status.md`, ticket edits from Refinement, commits, `git push` (no force), draft PR create and edit, PR comments, replies and 🏭 thread resolves, and marking the PR ready at Finish.
+
+## When to stop for the human
+
+Stop and wait only when a human must answer a question or do a task:
+
+- A question that the ticket, the code and the docs cannot answer (Refinement gaps, an engineering concern in Build).
+- A task only a human can do: a sign-in, a tool or device setup, a design file, a blocking dependency.
+- Build disagrees with a finding.
+- No evidence tool, or a required platform or check cannot run.
+- A ticket status that `references/ticket-status.md` cannot match.
+- A risky action: a force push, or a worktree that another session uses.
+- The loop guard limit.
+
+Ask in its own paragraph, with your suggested answer. After the answer, continue automatically. If the human says stop, hand over.
 
 ## Loop guard
 
@@ -101,9 +112,10 @@ After a clean Review (no `blocker` or `should fix`):
 
 1. Check that CI passes, there are no unresolved PR threads, and the branch is up to date with the base branch.
    - If a check fails (for example CI failed or the base branch moved during Review), send the work back to Verification. This is not a cycle.
-2. Apply the gate. The outward actions are: mark the draft PR as ready for review (`gh pr ready <PR>`), move the ticket to the Finish status in `references/ticket-status.md`, and add the Finish comment.
-3. On yes, do those actions.
+2. Mark the draft PR as ready for review (`gh pr ready <PR>`).
+3. Move the ticket to the Finish status in `references/ticket-status.md` (In Review). Add the Finish comment.
 - Give the human the PR URL, the ticket status and the cycle count.
+- Next step for the human: review the PR, then ask the team for review. The human merges.
 - **Never merge the PR, approve it or enable auto-merge.** The human decides the outcome.
 
 ## Rules for every station

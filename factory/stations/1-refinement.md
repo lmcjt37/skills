@@ -8,6 +8,8 @@
 
 Follow the bundled `triage` skill (`skills/triage/SKILL.md`). It does the audit, asks the human only for what they alone can supply, and updates the ticket. Then do the checks below that it does not cover.
 
+- Ask for acceptance criteria sign-off only if Refinement changed or added acceptance criteria. If the ticket passes the audit as it is, skip sign-off and continue.
+
 ## Audit
 
 Read the summary, description, acceptance criteria, comments, linked issues, attachments and linked designs. Check:
@@ -33,9 +35,8 @@ Stop and hand over when:
 - A blocking dependency is not done.
 - The ticket is too large for one PR. Suggest how to split it.
 
-## Output to the gate
+## Output
 
 - Verdict: ready, or stopped and why.
 - Changes made to the ticket.
 - Assumptions, one line each.
-- Outward actions of Build: commits, `git push`, PR create with evidence, ticket status In progress and the PR comment.

@@ -29,7 +29,7 @@ The subagent does not wait on CI. If it pushes or reruns jobs, it returns `waiti
   - **Flaky or unrelated failure:** say so, with the evidence (fails on the base branch too, or passes on a rerun). Rerun only the failed jobs.
   - **Any other failure** (typecheck, lint, build, security): send to Build.
 - Read all PR review comments and threads. Send each comment about the code to Build. Answer comments about tests yourself.
-- Check that the branch is up to date with the base branch. If not, merge the base branch, unless the repo requires a rebase. A rebase needs a force push (`--force-with-lease`): do it only if the gate listed it. Run the checks again.
+- Check that the branch is up to date with the base branch. If not, merge the base branch, unless the repo requires a rebase. A rebase needs a force push (`--force-with-lease`): return to the Engineering Manager first, which asks the human. Run the checks again.
 
 ### 3. Sync
 
@@ -48,7 +48,5 @@ If a test change or a fix changes what the PR description or the evidence says, 
 - Tests added or changed.
 - CI state for each check.
 - Issues for Build, each with file, line, source (CI, reviewer, QA) and what is wrong.
-
-On pass, the outward actions of Review are: ticket status Review, and inline PR comments for findings.
 
 Pass needs all of: CI passes, no unresolved threads, the branch is up to date, and the description and evidence match the code.
